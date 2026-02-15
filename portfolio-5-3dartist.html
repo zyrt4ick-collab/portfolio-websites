@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maya Nakamura — 3D Artist & Animator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cyber-cyan: #00FFF0;
+            --neon-purple: #B026FF;
+            --holographic: #FF10F0;
+            --deep-space: #0A0E27;
+            --star-white: #E8F4FF;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--deep-space);
+            color: var(--star-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Starfield background */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Glowing orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--cyber-cyan), transparent);
+            top: 10%;
+            right: 10%;
+            animation: float-orb 15s infinite ease-in-out;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--neon-purple), transparent);
+            bottom: 20%;
+            left: 10%;
+            animation: float-orb 20s infinite ease-in-out reverse;
+        }
+
+        @keyframes float-orb {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, -50px); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 5%;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 255, 240, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--cyber-cyan), var(--holographic));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--star-white);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyber-cyan), var(--holographic));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyber-cyan);
+            text-shadow: 0 0 10px var(--cyber-cyan);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--cyber-cyan), var(--holographic), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 255, 240, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(176, 38, 255, 0.8)); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--cyber-cyan);
+            margin-bottom: 3rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            color: rgba(232, 244, 255, 0.8);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            background: linear-gradient(135deg, var(--cyber-cyan), var(--neon-purple));
+            color: var(--deep-space);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 255, 240, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(176, 38, 255, 0.5);
+        }
+
+        /* Expertise */
+        .expertise {
+            padding: 8rem 5%;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--cyber-cyan), var(--holographic));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .section-description {
+            text-align: center;
+            color: rgba(232, 244, 255, 0.7);
+            font-size: 1.1rem;
+            margin-bottom: 5rem;
+        }
+
+        .expertise-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .expertise-card {
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.05), rgba(176, 38, 255, 0.05));
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, var(--cyber-cyan), var(--neon-purple)) 1;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .expertise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 240, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .expertise-card:hover::before {
+            left: 100%;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 255, 240, 0.2);
+        }
+
+        .expertise-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px var(--cyber-cyan));
+        }
+
+        .expertise-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--cyber-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .expertise-card p {
+            color: rgba(232, 244, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        /* Portfolio */
+        .portfolio {
+            padding: 8rem 5%;
+        }
+
+        .portfolio-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.1), rgba(176, 38, 255, 0.1));
+            border: 2px solid rgba(0, 255, 240, 0.2);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-item:hover {
+            border-color: var(--cyber-cyan);
+            box-shadow: 0 0 40px rgba(0, 255, 240, 0.4);
+            transform: scale(1.02);
+        }
+
+        .portfolio-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--cyber-cyan), var(--neon-purple), var(--holographic));
+            opacity: 0.3;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-bg {
+            opacity: 0.5;
+        }
+
+        .portfolio-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            background: linear-gradient(to top, rgba(10, 14, 39, 0.95), transparent);
+        }
+
+        .portfolio-category {
+            font-size: 0.85rem;
+            color: var(--cyber-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .portfolio-item h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .portfolio-item p {
+            color: rgba(232, 244, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(0, 255, 240, 0.1);
+            border: 1px solid var(--cyber-cyan);
+            color: var(--cyber-cyan);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        /* Process */
+        .process {
+            padding: 8rem 5%;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .process-timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--cyber-cyan), var(--neon-purple));
+        }
+
+        .process-step {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .process-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .process-content {
+            flex: 1;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.05), rgba(176, 38, 255, 0.05));
+            border: 2px solid rgba(0, 255, 240, 0.2);
+        }
+
+        .process-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--cyber-cyan);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .process-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--holographic);
+        }
+
+        .process-content p {
+            color: rgba(232, 244, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 10rem 5%;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--cyber-cyan), var(--holographic), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .contact p {
+            font-size: 1.3rem;
+            color: rgba(232, 244, 255, 0.7);
+            margin-bottom: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            border-top: 2px solid rgba(0, 255, 240, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .social-icons a {
+            color: var(--star-white);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--cyber-cyan);
+            text-shadow: 0 0 10px var(--cyber-cyan);
+        }
+
+        /* Watermark */
+        .upwork-watermark {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.1), rgba(176, 38, 255, 0.1));
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 1.8rem;
+            border: 2px solid var(--cyber-cyan);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(0, 255, 240, 0.3);
+        }
+
+        .upwork-watermark:hover {
+            transform: translateY(-5px);
+            border-color: var(--holographic);
+            box-shadow: 0 15px 50px rgba(176, 38, 255, 0.4);
+        }
+
+        .watermark-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--cyber-cyan), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--deep-space);
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 20px rgba(0, 255, 240, 0.5);
+        }
+
+        .watermark-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .watermark-label {
+            font-size: 0.7rem;
+            color: var(--cyber-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+        }
+
+        .watermark-link {
+            color: var(--star-white);
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 968px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-timeline::before {
+                left: 20px;
+            }
+
+            .process-step,
+            .process-step:nth-child(even) {
+                flex-direction: column;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .upwork-watermark {
+                bottom: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="starfield" id="starfield"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Upwork Watermark -->
+    <a href="https://www.upwork.com/freelancers/~0152cf01a30ec1a5d8" target="_blank" class="upwork-watermark">
+        <div class="watermark-icon">U</div>
+        <div class="watermark-text">
+            <span class="watermark-label">Created by</span>
+            <span class="watermark-link">Upwork Specialist</span>
+        </div>
+    </a>
+
+    <div class="content">
+        <header>
+            <div class="logo">MN</div>
+            <nav class="nav-links">
+                <a href="#expertise">Expertise</a>
+                <a href="#work">Work</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-container">
+                <h1>3D ARTIST</h1>
+                <p class="hero-subtitle">& Animator</p>
+                <p class="hero-description">Transforming imagination into immersive 3D experiences. Specializing in character design, environment art, and cutting-edge real-time rendering for games, film, and interactive media.</p>
+                <a href="#work" class="cta-button">View Portfolio</a>
+            </div>
+        </section>
+
+        <section class="expertise" id="expertise">
+            <h2 class="section-title">Expertise</h2>
+            <p class="section-description">Mastering the tools that bring visions to life</p>
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <div class="expertise-icon">🎨</div>
+                    <h3>Character Design</h3>
+                    <p>Creating compelling characters from concept to fully rigged, game-ready assets. Expert in stylized and photorealistic character modeling.</p>
+                </div>
+                <div class="expertise-card">
+                    <div class="expertise-icon">🌍</div>
+                    <h3>Environment Art</h3>
+                    <p>Building immersive worlds with detailed environments, props, and atmospheric lighting for games and cinematic experiences.</p>
+                </div>
+                <div class="expertise-card">
+                    <div class="expertise-icon">⚡</div>
+                    <h3>Real-Time Rendering</h3>
+                    <p>Optimizing assets for Unreal Engine and Unity. Proficient in shader creation, VFX, and performance optimization.</p>
+                </div>
+                <div class="expertise-card">
+                    <div class="expertise-icon">🎬</div>
+                    <h3>Animation</h3>
+                    <p>Breathing life into 3D assets through dynamic animation, motion capture cleanup, and procedural animation systems.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio" id="work">
+            <h2 class="section-title">Featured Work</h2>
+            <p class="section-description">A selection of recent projects</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg"></div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Game Character</div>
+                        <h3>Cyber Warrior</h3>
+                        <p>Full character creation pipeline from concept to game-ready asset for AAA sci-fi shooter.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">ZBrush</span>
+                            <span class="tech-tag">Substance</span>
+                            <span class="tech-tag">Unreal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-bg"></div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Environment</div>
+                        <h3>Neo-Tokyo Streets</h3>
+                        <p>Cyberpunk city environment with modular assets, dynamic lighting, and atmospheric VFX.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Blender</span>
+                            <span class="tech-tag">Houdini</span>
+                            <span class="tech-tag">Unity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-bg"></div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Cinematic</div>
+                        <h3>Creature Design</h3>
+                        <p>Organic creature modeling and texturing for film VFX sequence with photorealistic rendering.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Maya</span>
+                            <span class="tech-tag">Arnold</span>
+                            <span class="tech-tag">Mari</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-bg"></div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Product Viz</div>
+                        <h3>Tech Product Renders</h3>
+                        <p>High-end product visualization for consumer electronics marketing campaign.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Cinema 4D</span>
+                            <span class="tech-tag">Octane</span>
+                            <span class="tech-tag">Photoshop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process">
+            <h2 class="section-title">My Process</h2>
+            <p class="section-description">From concept to final render</p>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="process-content">
+                        <div class="process-number">01</div>
+                        <h3>Concept & Research</h3>
+                        <p>Deep dive into project requirements, gathering references, mood boards, and creating initial sketches to establish visual direction.</p>
+                    </div>
+                    <div style="flex: 1;"></div>
+                </div>
+                <div class="process-step">
+                    <div class="process-content">
+                        <div class="process-number">02</div>
+                        <h3>Modeling & Sculpting</h3>
+                        <p>Creating base meshes and high-poly sculpts with attention to form, silhouette, and technical requirements.</p>
+                    </div>
+                    <div style="flex: 1;"></div>
+                </div>
+                <div class="process-step">
+                    <div class="process-content">
+                        <div class="process-number">03</div>
+                        <h3>Texturing & Shading</h3>
+                        <p>Developing materials, creating PBR textures, and building shader networks for realistic or stylized looks.</p>
+                    </div>
+                    <div style="flex: 1;"></div>
+                </div>
+                <div class="process-step">
+                    <div class="process-content">
+                        <div class="process-number">04</div>
+                        <h3>Lighting & Rendering</h3>
+                        <p>Setting up lighting rigs, camera angles, and rendering final assets with post-processing for portfolio presentation.</p>
+                    </div>
+                    <div style="flex: 1;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2>LET'S CREATE</h2>
+            <p>Available for freelance projects and collaborations</p>
+            <a href="mailto:maya.nakamura@example.com" class="cta-button">Get In Touch</a>
+        </section>
+
+        <footer>
+            <p>© 2024 Maya Nakamura. All artwork and designs are original creations.</p>
+            <div class="social-icons">
+                <a href="#">ArtStation</a>
+                <a href="#">Behance</a>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Create starfield
+        const starfield = document.getElementById('starfield');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starfield.appendChild(star);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.expertise-card, .portfolio-item, .process-step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
